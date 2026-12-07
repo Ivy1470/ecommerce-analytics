@@ -11,3 +11,7 @@ def root() -> dict[str, str]:
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+from backend.products import router as products_router
+
+app.include_router(products_router)
