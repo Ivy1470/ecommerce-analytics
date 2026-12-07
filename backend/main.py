@@ -4,10 +4,10 @@ app = FastAPI(title="E-commerce Analytics API")
 
 
 @app.get("/")
-def root():
+def root() -> dict[str, str]:
     return {"message": "E-commerce Analytics API"}
 
 
 @app.get("/health")
-def health():
+def health() -> dict[str, str]:
     return {"status": "ok"}
