@@ -3,12 +3,14 @@
 
 from fastapi import FastAPI
 
+from backend.products import router as products_router
 from backend.sales import router as sales_router
 
 
 app: FastAPI = FastAPI(title="E-commerce Analytics API")
 
 app.include_router(sales_router)
+app.include_router(products_router)
 
 
 @app.get("/")

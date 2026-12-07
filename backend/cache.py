@@ -1,27 +1,35 @@
 
-"""Provide shared caching for analytics API responses."""
+"""Provide shared caching for sales and product analytics."""
 
+from threading import RLock
 from typing import Any
 
 from cachetools import TTLCache
 
 
-cache: TTLCache[str, Any] = TTLCache(
-    maxsize=100,
+cache: TTLCache[str, Any] = TTLCache(maxsize=100, ttl=60)
+sales_cache_lock = RLock()
+
+product_cache: TTLCache[tuple[Any, ...], Any] = TTLCache(
+    maxsize=128,
     ttl=60,
 )
+product_cache_lock = RLock()
 
 
 def get_cached(key: str) -> Any | None:
-    """Return a cached response if it exists."""
-    return cache.get(key)
+    """Return a cached sales response if it exists."""
+    with sales_cache_lock:
+        return cache.get(key)
 
 
 def set_cached(key: str, value: Any) -> None:
-    """Store an API response in the cache."""
-    cache[key] = value
+    """Store a sales API response in the cache."""
+    with sales_cache_lock:
+        cache[key] = value
 
 
 def clear_cache() -> None:
-    """Remove all cached responses."""
-    cache.clear()
+    """Remove all cached sales responses."""
+    with sales_cache_lock:
+        cache.clear()
