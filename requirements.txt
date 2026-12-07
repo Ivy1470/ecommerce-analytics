@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+streamlit
+pandas
+requests
+fakeredis
+pytest
+httpx
+cachetools
