@@ -225,3 +225,6 @@ __marimo__/
 .venv/
 
 /database/*.db
+
+.DS_Store
+/data/sales.csv
